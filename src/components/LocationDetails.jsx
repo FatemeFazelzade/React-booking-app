@@ -1,62 +1,21 @@
-import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import useFetch from "../hooks/useFetch";
 
 function LocationDetails() {
   const { id } = useParams();
-  const [hotel, setHotel] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function fetchHotel() {
-      setIsLoading(true);
-      setError("");
-      setHotel(null);
-
-      try {
-        const response = await fetch(
-          `http://localhost:5000/hotels/${encodeURIComponent(id)}`,
-          { signal: controller.signal },
-        );
-
-        if (response.status === 404) {
-          setError("Hotel not found.");
-          return;
-        }
-
-        if (!response.ok) {
-          throw new Error("Failed to load hotel details.");
-        }
-
-        const result = await response.json();
-        setHotel(Array.isArray(result) ? result[0] : result);
-      } catch (err) {
-        if (err.name !== "AbortError") {
-          setError("Could not load hotel details. Please try again.");
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsLoading(false);
-        }
-      }
-    }
-
-    fetchHotel();
-
-    return () => controller.abort();
-  }, [id]);
+  const { data: hotels, isLoading } = useFetch("/db.json", []);
 
   if (isLoading) {
     return <p role="status">Loading hotel details…</p>;
   }
 
-  if (error || !hotel) {
+  const hotel = hotels.find((item) => String(item.id) === String(id));
+
+  if (!hotel) {
     return (
       <section className="hotel-details">
         <Link to="/">← Back to hotels</Link>
-        <p role="alert">{error || "Hotel not found."}</p>
+        <p role="alert">Hotel not found.</p>
       </section>
     );
   }

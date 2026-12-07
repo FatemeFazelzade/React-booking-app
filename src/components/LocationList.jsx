@@ -61,7 +61,7 @@ function HotelCard({ item }) {
 }
 
 function LocationList() {
-  const { data, isLoading } = useFetch("http://localhost:5000/hotels", []);
+  const { data, isLoading } = useFetch("/db.json", []);
 
   if (isLoading) {
     return (
