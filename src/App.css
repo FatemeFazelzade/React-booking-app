@@ -1,15 +1,44 @@
-/* Outer layout wrapper */
-.header {
-  position: relative;
-  z-index: 50;
-  display: flex;
-  justify-content: center;
-  padding: 24px 20px 48px;
-  background-color: var(--bg-page);
-  overflow: visible;
+/* Netlify-inspired color palette */
+:root {
+  --bg-page: #f9f9fb;
+  --bg-surface: #ffffff;
+  --text-main: #0e1e25;
+  --text-muted: #556b75;
+  --brand-teal: #00ad9f;
+  --brand-teal-hover: #009387;
+  --border-subtle: #e6ebed;
+  --radius-pill: 9999px;
+  --radius-card: 20px;
 }
 
-/* Contained rounded hero canvas matching the Netlify screenshot */
+/* Hero and search section */
+.header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  padding: 80px 24px 90px;
+  overflow: visible;
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(254, 215, 215, 0.45) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 85% 25%,
+      rgba(221, 214, 254, 0.5) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 50% 90%,
+      rgba(186, 230, 253, 0.4) 0%,
+      transparent 55%
+    ),
+    linear-gradient(180deg, #ffffff 0%, #f4f6f8 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
 .header-container {
   position: relative;
   z-index: 1;
@@ -17,48 +46,19 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 1180px;
-  padding: 72px 24px 72px;
-  background:
-    radial-gradient(
-      circle at 12% 18%,
-      rgba(254, 205, 211, 0.45) 0%,
-      transparent 40%
-    ),
-    radial-gradient(
-      circle at 88% 22%,
-      rgba(221, 214, 254, 0.5) 0%,
-      transparent 42%
-    ),
-    radial-gradient(
-      circle at 50% 92%,
-      rgba(186, 230, 253, 0.45) 0%,
-      transparent 48%
-    ),
-    radial-gradient(
-      circle at 75% 78%,
-      rgba(254, 240, 138, 0.35) 0%,
-      transparent 35%
-    ),
-    linear-gradient(180deg, #ffffff 0%, #f7f9fb 100%);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-hero);
-  box-shadow: 0 20px 50px -20px rgba(14, 30, 37, 0.08);
-  overflow: visible;
+  max-width: 1140px;
 }
 
-/* Hero primary headline */
 .header-title {
   margin: 0 0 16px;
   color: var(--text-main);
-  font-size: clamp(2.4rem, 2rem + 2.5vw, 4rem);
+  font-size: clamp(2.3rem, 1.8rem + 2.5vw, 3.8rem);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1.1;
   text-align: center;
 }
 
-/* Hero supporting description */
 .header-subtitle {
   max-width: 580px;
   margin: 0 0 44px;
@@ -69,36 +69,33 @@
   text-align: center;
 }
 
-/* Floating pill search bar */
+/* Search bar */
 .header-search {
   position: relative;
-  z-index: 60;
+  z-index: 30;
   display: flex;
   align-items: center;
   width: 100%;
-  max-width: 980px;
   padding: 6px 6px 6px 24px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  box-shadow: 0 14px 34px -10px rgba(14, 30, 37, 0.12);
   overflow: visible;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 10px 30px -10px rgba(14, 30, 37, 0.08);
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease,
     border-color 0.25s ease;
 }
 
-/* Search bar focus elevation */
 .header-search:focus-within {
   transform: translateY(-2px);
   border-color: var(--brand-teal);
   box-shadow:
-    0 18px 40px -12px rgba(0, 173, 159, 0.22),
+    0 16px 36px -12px rgba(0, 173, 159, 0.2),
     0 0 0 3px rgba(0, 173, 159, 0.15);
 }
 
-/* Search field container */
 .header-search-item {
   position: relative;
   display: flex;
@@ -107,10 +104,8 @@
   min-width: 0;
   gap: 12px;
   padding: 10px 18px 10px 0;
-  overflow: visible;
 }
 
-/* Divider between search segments */
 .header-search-item:not(:last-of-type)::after {
   position: absolute;
   top: 50%;
@@ -122,19 +117,16 @@
   transform: translateY(-50%);
 }
 
-/* Primary search icons */
 .header-icon {
   flex-shrink: 0;
   color: var(--brand-teal);
   font-size: 1.25rem;
 }
 
-/* Pinpoint destination icon */
 .location-icon {
   color: #f43f5e;
 }
 
-/* Destination text field */
 .header-search-input {
   width: 100%;
   min-width: 0;
@@ -146,13 +138,11 @@
   outline: none;
 }
 
-/* Muted input placeholder */
 .header-search-input::placeholder {
   color: #8fa0a8;
   font-weight: 400;
 }
 
-/* Trigger labels for date and guest popovers */
 .date-drop-down,
 #option-drop-down {
   overflow: hidden;
@@ -165,14 +155,14 @@
   user-select: none;
 }
 
-/* Action button inside search bar */
+/* Search button */
 .header-search-btn {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 32px;
+  padding: 14px 30px;
   color: #ffffff;
   font-size: 0.975rem;
   font-weight: 600;
@@ -180,43 +170,38 @@
   border: none;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 173, 159, 0.25);
   transition:
     background-color 0.2s ease,
     transform 0.15s ease;
 }
 
-/* Action button hover transition */
 .header-search-btn:hover {
   background: var(--brand-teal-hover);
   transform: translateY(-1px);
 }
 
-/* Action button active state */
 .header-search-btn:active {
   transform: scale(0.98);
 }
 
-/* Explicit anchor classes for dropdown positioning */
+/* Date picker and guest dropdown */
 .date-search-item,
 .guest-search-item {
   position: relative;
   overflow: visible;
 }
 
-/* Base style for floating menus */
 .guest-options,
 .date-range-picker {
   position: absolute;
+  z-index: 1000;
   top: calc(100% + 14px);
-  z-index: 9999;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 18px;
-  box-shadow: 0 24px 50px -12px rgba(14, 30, 37, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px -10px rgba(14, 30, 37, 0.15);
 }
 
-/* Guest counter popover layout */
 .guest-options {
   right: 0;
   display: flex;
@@ -226,19 +211,13 @@
   gap: 18px;
 }
 
-/* Calendar wrapper popover */
 .date-range-picker {
   left: 0;
   overflow: hidden;
-  max-width: min(90vw, 680px);
+  max-width: min(90vw, 650px);
 }
 
-/* Internal date-range container sizing */
-.date-range-picker .rdrCalendarWrapper {
-  font-size: 14px;
-}
-
-/* Row wrapper for guest options */
+/* Guest counter rows */
 .guest-option-item {
   display: flex;
   align-items: center;
@@ -246,7 +225,6 @@
   gap: 16px;
 }
 
-/* Label for guest category */
 .guest-option-text {
   color: var(--text-main);
   font-size: 0.95rem;
@@ -254,14 +232,12 @@
   text-transform: capitalize;
 }
 
-/* Counter button group */
 .guest-option-counter {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-/* Numeric counter value */
 .guest-option-number {
   min-width: 20px;
   color: var(--text-main);
@@ -270,7 +246,6 @@
   text-align: center;
 }
 
-/* Circular increment and decrement buttons */
 .guest-option-btn {
   display: flex;
   align-items: center;
@@ -290,28 +265,23 @@
     border-color 0.2s ease;
 }
 
-/* Counter button hover state */
 .guest-option-btn:hover:not(:disabled) {
   color: var(--brand-teal);
   background-color: #e6f7f5;
   border-color: var(--brand-teal);
 }
 
-/* Counter button disabled state */
 .guest-option-btn:disabled {
   opacity: 0.35;
   cursor: not-allowed;
 }
 
-/* Listing section container */
+/* Nearby locations and hotel cards */
 .nearby-locations {
-  position: relative;
-  z-index: 10;
   padding: 50px 24px 80px;
   background-color: var(--bg-page);
 }
 
-/* Section title for hotel grid */
 .nearby-locations__heading {
   margin: 0 0 28px;
   color: var(--text-main);
@@ -320,14 +290,13 @@
   letter-spacing: -0.03em;
 }
 
-/* Responsive grid for hotel cards */
 .location-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 24px;
 }
 
-/* Link element surrounding each hotel card */
+/* Clickable hotel card link */
 .hotel-card-link {
   display: block;
   min-width: 0;
@@ -336,13 +305,12 @@
   border-radius: var(--radius-card);
 }
 
-/* Keyboard focus ring for card link */
 .hotel-card-link:focus-visible {
   outline: 2px solid var(--brand-teal);
   outline-offset: 4px;
 }
 
-/* Individual hotel card item */
+/* Hotel card */
 .hotel-card {
   display: flex;
   flex-direction: column;
@@ -357,19 +325,16 @@
     transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Card elevation on pointer hover */
 .hotel-card:hover {
   border-color: #cbd5e1;
   box-shadow: 0 16px 32px -8px rgba(14, 30, 37, 0.08);
   transform: translateY(-4px);
 }
 
-/* Image zoom effect on card hover */
 .hotel-card:hover .hotel-card__img-wrap img {
   transform: scale(1.05);
 }
 
-/* Card image viewport */
 .hotel-card__img-wrap {
   position: relative;
   overflow: hidden;
@@ -377,7 +342,6 @@
   background: #f1f5f9;
 }
 
-/* Media styling inside hotel card */
 .hotel-card__img-wrap img {
   display: block;
   width: 100%;
@@ -386,7 +350,6 @@
   transition: transform 0.4s ease;
 }
 
-/* Overlay badge on card photo */
 .hotel-card__badge {
   position: absolute;
   top: 12px;
@@ -400,7 +363,6 @@
   backdrop-filter: blur(8px);
 }
 
-/* Details area inside hotel card */
 .hotel-card__body {
   display: flex;
   flex: 1;
@@ -409,7 +371,6 @@
   gap: 10px;
 }
 
-/* Hotel title and rating alignment */
 .hotel-card__header {
   display: flex;
   align-items: flex-start;
@@ -417,7 +378,6 @@
   gap: 10px;
 }
 
-/* Title text inside hotel card */
 .hotel-card__name {
   margin: 0;
   color: var(--text-main);
@@ -426,7 +386,6 @@
   line-height: 1.35;
 }
 
-/* Rating score pill */
 .hotel-card__rating {
   flex-shrink: 0;
   padding: 2px 8px;
@@ -437,7 +396,6 @@
   border-radius: 6px;
 }
 
-/* Location and room summary inside card */
 .hotel-card__meta {
   margin: 0;
   color: var(--text-muted);
@@ -445,7 +403,6 @@
   line-height: 1.5;
 }
 
-/* Feature badges list */
 .hotel-card__amenities {
   display: flex;
   flex-wrap: wrap;
@@ -455,7 +412,6 @@
   list-style: none;
 }
 
-/* Single amenity chip */
 .hotel-card__amenity {
   padding: 3px 8px;
   color: var(--text-muted);
@@ -465,13 +421,11 @@
   border-radius: 6px;
 }
 
-/* Overflow indicator for extra amenities */
 .hotel-card__amenity--more {
   color: var(--brand-teal);
   background: #e6f7f5;
 }
 
-/* Bottom pricing bar in hotel card */
 .hotel-card__footer {
   display: flex;
   align-items: baseline;
@@ -481,41 +435,38 @@
   border-top: 1px solid var(--border-subtle);
 }
 
-/* Price numerical text */
 .hotel-card__price strong {
   color: var(--text-main);
   font-size: 1.2rem;
   font-weight: 800;
 }
 
-/* Billing cycle unit text */
 .hotel-card__price-unit {
   color: var(--text-muted);
   font-size: 0.85rem;
 }
 
-/* Shimmer placeholder card during fetch */
+/* Hotel card skeleton loader */
 .hotel-card--skeleton {
   min-height: 360px;
   background: linear-gradient(90deg, #f1f4f6 0%, #e2e8f0 50%, #f1f4f6 100%);
   background-size: 200% 100%;
   border: none;
-  border-radius: var(--radius-card);
   animation: pulseShimmer 1.5s infinite ease-in-out;
   pointer-events: none;
 }
 
-/* Keyframe animation for skeleton shimmer */
 @keyframes pulseShimmer {
   0% {
     background-position: 200% 0;
   }
+
   100% {
     background-position: -200% 0;
   }
 }
 
-/* Detailed single hotel view container */
+/* Hotel details and map */
 .hotel-details {
   max-width: 1140px;
   margin: 0 auto;
@@ -523,7 +474,6 @@
   color: var(--text-main);
 }
 
-/* Back navigation link in single view */
 .hotel-details > a {
   display: inline-flex;
   align-items: center;
@@ -535,13 +485,11 @@
   text-decoration: none;
 }
 
-/* Hover state for back link */
 .hotel-details > a:hover {
   color: var(--brand-teal-hover);
   text-decoration: underline;
 }
 
-/* Split content and map layout */
 .hotel-details__layout {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
@@ -549,13 +497,11 @@
   gap: 36px;
 }
 
-/* Layout item constraints */
 .hotel-details__content,
 .hotel-details__map-section {
   min-width: 0;
 }
 
-/* Hotel title in single view */
 .hotel-details__content h1 {
   margin: 0 0 8px;
   color: var(--text-main);
@@ -565,14 +511,12 @@
   line-height: 1.2;
 }
 
-/* Address description */
 .hotel-details__location {
   margin: 0 0 20px;
   color: var(--text-muted);
   font-size: 0.95rem;
 }
 
-/* Primary hero picture in hotel view */
 .hotel-details__image {
   display: block;
   width: 100%;
@@ -585,20 +529,17 @@
   box-shadow: 0 8px 24px rgba(14, 30, 37, 0.06);
 }
 
-/* Description paragraph styling */
 .hotel-details__content > p {
   color: var(--text-muted);
   font-size: 0.95rem;
   line-height: 1.7;
 }
 
-/* Emphasis styling within detail descriptions */
 .hotel-details__content > p strong {
   color: var(--text-main);
   font-size: 1.25rem;
 }
 
-/* Section titles in details and map areas */
 .hotel-details__content h2,
 .hotel-details__map-section h2 {
   margin: 26px 0 12px;
@@ -607,7 +548,6 @@
   font-weight: 700;
 }
 
-/* Amenity chip container in single view */
 .hotel-details__content ul {
   display: flex;
   flex-wrap: wrap;
@@ -617,7 +557,6 @@
   list-style: none;
 }
 
-/* Amenity chip item in single view */
 .hotel-details__content li {
   padding: 6px 12px;
   color: var(--text-main);
@@ -628,7 +567,6 @@
   border-radius: var(--radius-pill);
 }
 
-/* Sticky sidebar holding the location map */
 .hotel-details__map-section {
   position: sticky;
   top: 24px;
@@ -639,12 +577,10 @@
   box-shadow: 0 10px 30px -10px rgba(14, 30, 37, 0.08);
 }
 
-/* Reset map section header top margin */
 .hotel-details__map-section h2 {
   margin-top: 0;
 }
 
-/* Embedded map frame styling */
 .hotel-details__map-section iframe {
   display: block;
   width: 100%;
@@ -653,7 +589,6 @@
   background: #f1f4f6;
 }
 
-/* Small advisory text under the map */
 .hotel-details__map-note {
   margin: 12px 0 0;
   color: var(--text-muted);
@@ -661,15 +596,10 @@
   line-height: 1.6;
 }
 
-/* Tablet and mobile view adaptations */
+/* Responsive layout */
 @media (max-width: 860px) {
   .header {
-    padding: 16px 12px 36px;
-  }
-
-  .header-container {
-    padding: 44px 16px 44px;
-    border-radius: 24px;
+    padding: 50px 16px 60px;
   }
 
   .header-search {
@@ -701,13 +631,13 @@
 
   .date-range-picker {
     left: 0;
-    max-width: min(92vw, 650px);
+    max-width: min(90vw, 650px);
   }
 
   .guest-options {
     right: 0;
     left: auto;
-    width: min(290px, 88vw);
+    width: min(290px, 85vw);
   }
 
   .nearby-locations {
@@ -733,7 +663,6 @@
   }
 }
 
-/* Small phone screen rules */
 @media (max-width: 480px) {
   .hotel-details__map-section {
     padding: 14px;
@@ -746,4 +675,25 @@
   .hotel-details__map-section iframe {
     height: 300px;
   }
+}
+
+.hotel-card-link {
+  display: flex;
+  height: 100%;
+}
+
+.hotel-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.hotel-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.hotel-card__footer {
+  margin-top: auto;
 }
