@@ -11,26 +11,18 @@
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 
-  --bg-color: #f8fafc;
-  --white: #ffffff;
-  --text-900: #0f172a;
-  --text-800: #1e293b;
-  --text-700: #334155;
-  --text-500: #64748b;
-  --text-400: #94a3b8;
-  --text-300: #cbd5e1;
-  --text-200: #e2e8f0;
-  --text-100: #f1f5f9;
-
-  --primary-800: #3730a3;
-  --primary-700: #4338ca;
-  --primary-600: #4f46e5;
-  --primary-500: #6366f1;
-  --primary-100: #e0e7ff;
-  --primary-50: #eef2ff;
-
-  --rose-500: #f43f5e;
-  --rose-50: #fff1f2;
+  --bg-page: #f5f7f9;
+  --bg-hero: #ffffff;
+  --bg-surface: #ffffff;
+  --text-main: #0e1e25;
+  --text-muted: #556b75;
+  --brand-teal: #00ad9f;
+  --brand-teal-hover: #009387;
+  --border-subtle: #e6ebed;
+  --border-strong: #d7e0e3;
+  --radius-pill: 9999px;
+  --radius-card: 24px;
+  --radius-hero: 32px;
 
   --shadow-sm: 0 1px 2px 0 rgba(15 23 42 / 0.05);
   --shadow-md:
